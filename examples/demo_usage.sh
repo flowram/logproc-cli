@@ -20,3 +20,13 @@ python main.py -i data/input.log -m process --path "/api/o*" --level WARNING
 
 echo "--- ошибка: нет файла (код 1) ---"
 python main.py -i data/missing.log; echo "exit=$?"
+
+echo "--- ошибка: нет файла (код 0) ---"
+python main.py -i /tmp/empty.log -o /tmp/out.json; echo "exit=$?"
+
+echo "--- ошибка: нет файла (код 2) ---"
+python main.py -i data/input.log -o /proc/nope/out.json; echo "exit=$?"
+
+echo "--- ошибка: нет файла (код 3) ---"
+echo "{ битый" > //tmp/broken.log
+python main.py -i /tmp/broken.log; echo "exit=$?"
